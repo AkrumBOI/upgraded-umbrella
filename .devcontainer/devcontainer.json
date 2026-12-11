@@ -1,10 +1,1 @@
-{
-  "portsAttributes": {
-    "8000": {
-      "label": "AI API",
-      "onAutoForward": "silent",
-      "visibility": "public"
-    }
-  },
-  "postStartCommand": "bash start.sh"
-}
+{"portsAttributes":{"8000":{"label":"AI API","onAutoForward":"silent","visibility":"public"}},"postStartCommand":"bash start.sh"}

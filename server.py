@@ -21,13 +21,7 @@ async def idle_watchdog():
             if cs and tok and tok != "DISABLED":
                 stop_url = "https://github.com" + f"/user/codespaces/{cs}/stop"
                 async with httpx.AsyncClient() as client:
-                    await client.post(
-                        stop_url,
-                        headers={
-                            "Authorization": f"Bearer {tok}",
-                            "Accept": "application/vnd.github+json"
-                        }
-                    )
+                    await client.post(stop_url, headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"})
 
 @app.on_event("startup")
 async def startup_event():
@@ -39,13 +33,11 @@ async def chat_completions(request: Request):
     expected_key = os.environ.get("MY_APP_API_KEY", "")
     if expected_key and request.headers.get("Authorization") != f"Bearer {expected_key}":
         raise HTTPException(status_code=401, detail="Unauthorized")
-
     last_activity = time.time()
     active_requests += 1
     body = await request.json()
     body["model"] = MODEL_ID
     is_stream = body.get("stream", False)
-
     try:
         if is_stream:
             async def stream_gen():
